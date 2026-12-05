@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grass Lab 2027 | Mantenimiento de canchas</title>
+<meta name="description" content="Jornada de aprendizaje del equipo de mantenimiento de canchas del Estadio Monumental. Fecha, cronograma e inscripción.">
+
+<!-- Tailwind CSS por CDN y colores de la marca -->
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { pasto: '#048B25', pastoosc: '#024d17', noche: '#0a0f0c', noche2: '#121a15' },
+    fontFamily: { sans: ['Inter', 'Segoe UI', 'system-ui', 'sans-serif'] }
+  } } };
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  /* Animación suave al hacer scroll */
+  .rv { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+  .rv.on { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+
+<body class="bg-noche text-white font-sans antialiased">
+
+<!-- ================= CABECERA ================= -->
+<header class="flex min-h-[85vh] items-center bg-cover bg-[position:center_30%]"
+        style="background-image:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,.4)),url('img/hero.jpg')">
+  <div class="mx-auto max-w-5xl px-5 py-24">
+    <div class="max-w-3xl">
+      <h1 class="text-4xl font-extrabold leading-tight sm:text-6xl [text-shadow:0_2px_18px_rgba(0,0,0,.65)]">Grass Lab 2027: aprende a cuidar una cancha profesional</h1>
+      <p class="mt-5 max-w-2xl text-lg sm:text-xl [text-shadow:0_1px_12px_rgba(0,0,0,.75)]">Una jornada de aprendizaje e intercambio de conocimientos, en la que compartiremos experiencias y procedimientos aplicados diariamente para el cuidado, conservación y óptimo rendimiento de las superficies de juego.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#inscripcion" class="rounded-full bg-pasto px-7 py-3 font-bold transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-pasto/40">Pide información</a>
+        <a href="#cronograma" class="rounded-full border-2 border-white/85 px-7 py-3 font-bold transition hover:bg-white/10">Ver cronograma</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Datos del curso (se llenan desde DETALLES en el script) -->
+<div class="border-y border-white/10 bg-noche2 py-8">
+  <dl id="detalles" class="mx-auto grid max-w-5xl grid-cols-2 gap-6 px-5 md:grid-cols-4"></dl>
+</div>
+
+<main>
+<!-- ================= BENEFICIOS ================= -->
+<section class="mx-auto max-w-5xl px-5 py-20">
+  <h2 class="rv text-3xl font-bold sm:text-4xl">Qué te llevas</h2>
+  <div class="mt-10 grid gap-8 md:grid-cols-3">
+    <article class="rv border-t-4 border-pasto pt-5">
+      <svg class="mb-3 h-11 w-11 text-pasto" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 42c2-12 4-20 8-30M16 42c0-10 2-18 8-28M24 42c1-9 4-16 12-24M32 42c0-7 2-12 8-18M4 42h40"/></svg>
+      <h3 class="text-xl font-bold">Técnica de campo real</h3>
+      <p class="mt-2 text-white/70">Prácticas con los mismos procesos que usamos en una cancha de competencia.</p>
+    </article>
+    <article class="rv border-t-4 border-pasto pt-5">
+      <svg class="mb-3 h-11 w-11 text-pasto" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12c6-3 12-3 18 1v26c-6-4-12-4-18-1zM42 12c-6-3-12-3-18 1v26c6-4 12-4 18-1z"/></svg>
+      <h3 class="text-xl font-bold">Explicado sin complicaciones</h3>
+      <p class="mt-2 text-white/70">Entiendes el porqué de cada labor, sea que trabajes en césped o apenas empieces a aprender.</p>
+    </article>
+    <article class="rv border-t-4 border-pasto pt-5">
+      <svg class="mb-3 h-11 w-11 text-pasto" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="8" width="28" height="34" rx="3"/><path d="M18 8V5h12v3M16 22l4 4 8-9M16 34h16"/></svg>
+      <h3 class="text-xl font-bold">Plan de trabajo aplicable</h3>
+      <p class="mt-2 text-white/70">Sales con criterios y un calendario de mantenimiento que puedes adaptar a tu cancha.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ================= CRONOGRAMA ================= -->
+<section id="cronograma" class="border-y border-white/10 bg-noche2 py-20">
+  <div class="mx-auto max-w-5xl px-5">
+    <h2 class="rv text-3xl font-bold sm:text-4xl">Cronograma del curso</h2>
+    <p class="rv mt-2 text-white/70">El evento se realiza el 5 de febrero de 2027.</p>
+    <ol id="lista-cronograma" class="ml-2 mt-10 space-y-8 border-l-4 border-pasto"></ol>
+  </div>
+</section>
+
+<!-- ================= QUIÉNES SOMOS ================= -->
+<section class="mx-auto max-w-5xl px-5 py-20">
+  <div class="grid items-center gap-12 md:grid-cols-[1.2fr_1fr]">
+    <div class="rv space-y-4 text-justify text-white/75 [hyphens:auto]">
+      <h2 class="text-left text-3xl font-bold text-white sm:text-4xl">¿Quiénes somos?</h2>
+      <p>Somos el equipo de mantenimiento de canchas del Estadio Monumental.</p>
+      <p>Trabajamos con el césped todos los días y queremos que ese conocimiento llegue a más personas.</p>
+      <p>Grass Lab nace para compartir experiencias y conocimientos con encargados de cancha, supervisores, administradores de estadio y cualquier persona que busque formarse en este mundo tan interesante.</p>
+    </div>
+    <img class="rv aspect-[4/3] w-full rounded-2xl border border-white/10 object-cover" src="img/nosotros.jpg" alt="Integrante del equipo con la máquina de aireación en la cancha" loading="lazy">
+  </div>
+</section>
+
+<!-- ================= EXPERIENCIA ================= -->
+<section class="bg-pastoosc py-20">
+  <div class="mx-auto max-w-5xl px-5">
+    <h2 class="rv text-3xl font-bold sm:text-4xl">Nuestra experiencia</h2>
+    <p class="rv mt-3 text-justify text-white/85 [hyphens:auto]">Cuidamos canchas de fútbol profesional en uso constante: entrenamientos, partidos y recuperación entre eventos. Abarcaremos temas como:</p>
+    <div id="procesos" class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"></div>
+  </div>
+</section>
+
+<!-- ================= EXPOSITORES ================= -->
+<section class="border-b border-white/10 bg-noche2 py-20">
+  <div class="mx-auto max-w-5xl px-5">
+    <h2 class="rv text-center text-3xl font-bold sm:text-4xl">Expositores</h2>
+    <div id="expositores" class="mx-auto mt-10 grid max-w-3xl grid-cols-3 gap-3 sm:gap-6"></div>
+  </div>
+</section>
+
+<!-- ================= INSCRIPCIÓN / CONTACTO ================= -->
+<section id="inscripcion" class="mx-auto max-w-5xl px-5 py-20">
+  <div class="grid items-start gap-12 md:grid-cols-2">
+    <div class="rv">
+      <h2 class="text-3xl font-bold sm:text-4xl">Escríbenos y reserva tu lugar</h2>
+      <p class="mt-3 text-white/75">Déjanos tus datos y te respondemos al correo que indiques. También puedes escribirnos a <a class="font-bold text-emerald-400 underline" href="mailto:grass.lab@gmail.com">grass.lab@gmail.com</a>.</p>
+    </div>
+
+    <form id="form" class="rv space-y-4" novalidate>
+      <!-- Campo trampa contra robots: las personas no lo ven -->
+      <input type="text" name="web" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+      <div>
+        <label for="nombre" class="mb-1 block text-sm font-semibold">Tu nombre</label>
+        <input id="nombre" name="nombre" maxlength="100" autocomplete="name" class="w-full rounded-xl border-2 border-white/15 bg-noche2 px-4 py-3 focus:border-pasto focus:outline-none">
+      </div>
+      <div>
+        <label for="correo" class="mb-1 block text-sm font-semibold">Tu correo</label>
+        <input id="correo" name="correo" type="email" maxlength="120" autocomplete="email" class="w-full rounded-xl border-2 border-white/15 bg-noche2 px-4 py-3 focus:border-pasto focus:outline-none">
+      </div>
+      <div>
+        <label for="perfil" class="mb-1 block text-sm font-semibold">Tu perfil</label>
+        <select id="perfil" name="perfil" class="w-full rounded-xl border-2 border-white/15 bg-noche2 px-4 py-3 focus:border-pasto focus:outline-none">
+          <option>Encargado de cancha</option><option>Administrador de estadio</option>
+          <option>Supervisor de mantenimiento</option><option>Interesado en aprender</option>
+        </select>
+      </div>
+      <div>
+        <label for="mensaje" class="mb-1 block text-sm font-semibold">Tu mensaje</label>
+        <textarea id="mensaje" name="mensaje" rows="4" maxlength="1000" class="w-full rounded-xl border-2 border-white/15 bg-noche2 px-4 py-3 focus:border-pasto focus:outline-none"></textarea>
+      </div>
+      <p id="estado" class="min-h-[1.5rem] text-sm" role="status"></p>
+      <button id="enviar" type="submit" class="rounded-full bg-pasto px-7 py-3 font-bold transition hover:-translate-y-0.5 disabled:opacity-50">Enviar inscripción</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ================= PIE DE PÁGINA ================= -->
+<footer class="border-t border-white/10 bg-black py-10">
+  <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-6 px-5">
+    <div><strong>Grass Lab 2027</strong><br><span class="text-white/70">Mantenimiento de canchas, Estadio Monumental, Guayaquil</span></div>
+    <!-- Cambia los href "#" por tus enlaces reales de redes -->
+    <nav id="redes" class="flex gap-3" aria-label="Redes sociales"></nav>
+    <p class="w-full text-sm text-white/50">© 2027 Grass Lab. Todos los derechos reservados. · <a href="#admin" class="underline">Acceso administrador</a></p>
+  </div>
+</footer>
+
+<!-- ================= PANEL DE ADMINISTRACIÓN (se abre con #admin) ================= -->
+<div id="admin" class="fixed inset-0 z-50 hidden overflow-auto bg-noche p-5">
+  <div class="mx-auto max-w-5xl">
+    <div class="flex items-center justify-between gap-3">
+      <h2 class="text-2xl font-bold">Inscripciones</h2>
+      <button id="cerrar-panel" class="rounded-full border border-white/30 px-4 py-2 text-sm">Volver al sitio</button>
+    </div>
+
+    <!-- Inicio de sesión -->
+    <form id="login" class="mt-8 max-w-sm space-y-3">
+      <input id="l-correo" type="email" placeholder="Correo de administrador" autocomplete="username" class="w-full rounded-xl border-2 border-white/15 bg-noche2 px-4 py-3">
+      <input id="l-clave" type="password" placeholder="Contraseña" autocomplete="current-password" class="w-full rounded-xl border-2 border-white/15 bg-noche2 px-4 py-3">
+      <button class="rounded-full bg-pasto px-6 py-3 font-bold" type="submit">Entrar</button>
+      <p id="l-error" class="text-sm text-red-300" role="alert"></p>
+    </form>
+
+    <!-- Lista en tiempo real -->
+    <div id="panel" class="mt-6 hidden">
+      <div class="flex flex-wrap items-center gap-3">
+        <p id="total" class="mr-auto text-white/70"></p>
+        <button id="csv" class="rounded-full bg-pasto px-4 py-2 text-sm font-bold">Descargar CSV</button>
+        <button id="salir" class="rounded-full border border-white/30 px-4 py-2 text-sm">Cerrar sesión</button>
+      </div>
+      <p id="p-error" class="mt-3 text-sm text-red-300" role="alert"></p>
+      <div class="mt-4 overflow-x-auto">
+        <table class="w-full min-w-[640px] text-left text-sm">
+          <thead class="text-white/60"><tr><th class="p-2">Fecha</th><th class="p-2">Nombre</th><th class="p-2">Correo</th><th class="p-2">Perfil</th><th class="p-2">Mensaje</th></tr></thead>
+          <tbody id="filas"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+/* =====================================================================
+   PASO 1 · PEGA AQUÍ TUS CREDENCIALES DE FIREBASE
+   Firebase Console → Configuración del proyecto (engranaje) → "Tus apps"
+   → app web (</>) → "Configuración del SDK" → opción "Config".
+   Copia los valores y reemplaza los textos entre comillas.
+   ===================================================================== */
+const firebaseConfig = {
+  apiKey: "PEGA_AQUI_TU_API_KEY",
+  authDomain: "PEGA_AQUI.firebaseapp.com",
+  projectId: "PEGA_AQUI_TU_PROJECT_ID",
+  storageBucket: "PEGA_AQUI.firebasestorage.app",
+  messagingSenderId: "PEGA_AQUI",
+  appId: "PEGA_AQUI"
+};
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, addDoc, serverTimestamp, query, orderBy, onSnapshot }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const $ = (id) => document.getElementById(id);
+const configurado = !firebaseConfig.apiKey.startsWith("PEGA");
+let auth, db;
+if (configurado) {
+  const app = initializeApp(firebaseConfig);
+  auth = getAuth(app);
+  db = getFirestore(app);
+}
+
+/* =====================================================================
+   CONTENIDO DEL SITIO (edita aquí fechas, textos y expositores)
+   ===================================================================== */
+const DETALLES = [
+  ["Fecha", "5 de febrero de 2027"], ["Modalidad", "Presencial"],
+  ["Lugar", "Estadio Monumental, Guayaquil"], ["Inversión", "250 USD"]
+];
+const FECHA = "5 de febrero de 2027";
+const CRONOGRAMA = [
+  ["Fundamentos del césped y del suelo", "Teoría", "Tipos de césped, estructura del suelo y diagnóstico de la cancha."],
+  ["Corte, alturas y patrones", "Teoría", "Maquinaria, frecuencia de corte y manejo según el calendario de partidos."],
+  ["Riego y drenaje", "Teoría", "Programación del riego, lectura de humedad y manejo del agua."],
+  ["Aireación en cancha", "Práctica", "Demostración con la máquina: cuándo y cómo airear."],
+  ["Escarificación y recuperación", "Práctica", "Cómo reparar zonas desgastadas y devolverles densidad."],
+  ["Plan de mantenimiento y preguntas", "Cierre", "Cómo armar tu calendario de labores y resolver tus dudas."]
+];
+const PROCESOS = [
+  ["Corte y altura", "Alturas y patrones de corte según el uso de la cancha.", "img/corte.jpg", "Máquina cortadora trabajando en la cancha", "center"],
+  ["Aireación", "Más oxígeno y mejor respuesta del suelo bajo el césped.", "img/aireacion.jpg", "Máquina de aireación con púas sobre el césped", "center"],
+  ["Riego y drenaje", "Agua en la cantidad justa y salida rápida cuando llueve.", "img/riego.jpg", "Aspersores regando la cancha", "center 70%"],
+  ["Escarificación y recuperación", "Cómo reparar zonas dañadas y devolverles densidad.", "img/recuperacion.jpg", "Equipo trabajando en la recuperación de la cancha", "center"]
+];
+// [nombre, foto, texto alternativo, ¿es logo?]
+const EXPOSITORES = [
+  ["Guillermo Drouet", "img/guillermo.jpg", "Retrato de Guillermo Drouet", false],
+  ["Daniel Contreras", "img/daniel.jpg", "Retrato de Daniel Contreras", false],
+  ["Farmagro", "img/farmagro.png", "Logo de Farmagro", true]
+];
+const REDES = [
+  ["Instagram", '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/>'],
+  ["Facebook", '<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/>'],
+  ["TikTok", '<path d="M14 3v11a4 4 0 1 1-4-4M14 3c0 3 2 5 5 5"/>'],
+  ["LinkedIn", '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-7M12 13c0-2 1.5-3 3-3s2 1 2 3v4"/>']
+];
+
+/* ---------- Pintar el contenido (son textos fijos de arriba, no datos de visitantes) ---------- */
+$("detalles").innerHTML = DETALLES.map(([t, v]) =>
+  `<div class="rv"><dt class="text-sm font-bold text-emerald-400">${t}</dt><dd class="mt-0.5 text-lg">${v}</dd></div>`).join("");
+
+$("lista-cronograma").innerHTML = CRONOGRAMA.map(([t, tipo, d]) =>
+  `<li class="rv relative pl-6"><span class="absolute -left-[9px] top-2 h-3.5 w-3.5 rounded-full bg-pasto ring-4 ring-noche2"></span>
+   <h3 class="text-lg font-bold">${t}</h3><span class="text-sm font-semibold text-emerald-400">${tipo} · ${FECHA}</span>
+   <p class="mt-1 text-white/70">${d}</p></li>`).join("");
+
+$("procesos").innerHTML = PROCESOS.map(([t, d, src, alt, pos]) =>
+  `<article class="rv overflow-hidden rounded-2xl border border-white/15 bg-noche">
+   <img class="aspect-[4/3] w-full object-cover" style="object-position:${pos}" src="${src}" alt="${alt}" loading="lazy">
+   <div class="p-4"><h3 class="font-bold">${t}</h3><p class="mt-1 text-sm text-white/70">${d}</p></div></article>`).join("");
+
+$("expositores").innerHTML = EXPOSITORES.map(([n, src, alt, logo]) =>
+  `<article class="rv text-center"><div class="flex aspect-[4/5] items-center overflow-hidden rounded-2xl border-[3px] border-pasto ${logo ? "bg-[#018748]" : ""}">
+   <img class="w-full ${logo ? "object-contain" : "h-full object-cover object-[center_20%]"}" src="${src}" alt="${alt}" loading="lazy"></div>
+   <h3 class="mt-3 text-sm font-bold sm:text-lg">${n}</h3></article>`).join("");
+
+$("redes").innerHTML = REDES.map(([n, p]) =>
+  `<a href="#" aria-label="${n}" class="grid h-11 w-11 place-items-center rounded-full border border-white/35 transition hover:bg-pasto"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg></a>`).join("");
+
+/* ---------- Animación al hacer scroll ---------- */
+const observer = new IntersectionObserver((entradas) => {
+  entradas.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("on"); observer.unobserve(e.target); } });
+}, { threshold: 0.15 });
+document.querySelectorAll(".rv").forEach((el) => observer.observe(el));
+
+/* =====================================================================
+   FORMULARIO: guarda la inscripción en Firestore (solo se puede AGREGAR)
+   ===================================================================== */
+const form = $("form"), estado = $("estado");
+const mostrar = (txt, ok) => { estado.textContent = txt; estado.className = "min-h-[1.5rem] text-sm " + (ok ? "text-emerald-400" : "text-red-300"); };
+
+form.addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  if (form.web.value) return;                                   // robot: se ignora
+  const datos = {
+    nombre: form.nombre.value.trim(), correo: form.correo.value.trim(),
+    perfil: form.perfil.value, mensaje: form.mensaje.value.trim()
+  };
+  if (datos.nombre.length < 2) return mostrar("Escribe tu nombre.", false);
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(datos.correo)) return mostrar("Escribe un correo válido.", false);
+  if (datos.mensaje.length < 2) return mostrar("Cuéntanos brevemente qué necesitas.", false);
+  if (!configurado) return mostrar("Falta pegar las credenciales de Firebase en el código (PASO 1).", false);
+
+  $("enviar").disabled = true; mostrar("Enviando…", true);
+  try {
+    // La fecha la asigna el servidor; las reglas de Firestore validan todos los campos
+    await addDoc(collection(db, "inscripciones"), { ...datos, creado: serverTimestamp() });
+    form.reset(); mostrar("¡Listo! Recibimos tu inscripción y te responderemos al correo indicado.", true);
+  } catch (e) {
+    mostrar("No pudimos enviar tu inscripción. Inténtalo de nuevo o escríbenos a grass.lab@gmail.com.", false);
+  } finally { $("enviar").disabled = false; }
+});
+
+/* =====================================================================
+   PANEL DE ADMINISTRACIÓN: login + lista en tiempo real (#admin)
+   ===================================================================== */
+let desuscribir = null, registros = [];
+
+const abrirPanel = () => $("admin").classList.toggle("hidden", location.hash !== "#admin");
+window.addEventListener("hashchange", abrirPanel); abrirPanel();
+$("cerrar-panel").onclick = () => { location.hash = ""; };
+
+$("login").addEventListener("submit", async (ev) => {
+  ev.preventDefault(); $("l-error").textContent = "";
+  if (!configurado) { $("l-error").textContent = "Falta pegar las credenciales de Firebase (PASO 1)."; return; }
+  try { await signInWithEmailAndPassword(auth, $("l-correo").value.trim(), $("l-clave").value); $("l-clave").value = ""; }
+  catch (e) { $("l-error").textContent = "No se pudo iniciar sesión. Revisa tu correo y contraseña."; }
+});
+$("salir").onclick = () => signOut(auth);
+
+const fechaTxt = (d) => (d.creado && d.creado.toDate) ? d.creado.toDate().toLocaleString("es-EC") : "";
+
+// textContent evita que un texto malicioso enviado por un visitante se ejecute como HTML
+function pintarFilas() {
+  const cuerpo = $("filas"); cuerpo.replaceChildren();
+  registros.forEach((d) => {
+    const tr = document.createElement("tr"); tr.className = "border-t border-white/10 align-top";
+    [fechaTxt(d), d.nombre, d.correo, d.perfil, d.mensaje].forEach((v) => {
+      const td = document.createElement("td"); td.className = "p-2"; td.textContent = v || ""; tr.appendChild(td);
+    });
+    cuerpo.appendChild(tr);
+  });
+  $("total").textContent = registros.length + (registros.length === 1 ? " inscripción" : " inscripciones") + " · se actualiza en vivo";
+}
+
+if (configurado) {
+  onAuthStateChanged(auth, (usuario) => {
+    $("login").classList.toggle("hidden", !!usuario);
+    $("panel").classList.toggle("hidden", !usuario);
+    if (desuscribir) { desuscribir(); desuscribir = null; }
+    if (!usuario) { registros = []; return; }
+    $("p-error").textContent = "";
+    // onSnapshot: cualquier inscripción nueva aparece al instante en todos los dispositivos con sesión abierta
+    desuscribir = onSnapshot(query(collection(db, "inscripciones"), orderBy("creado", "desc")),
+      (snap) => { registros = snap.docs.map((d) => d.data()); pintarFilas(); },
+      () => { $("p-error").textContent = "Esta cuenta no tiene permiso para ver las inscripciones."; });
+  });
+}
+
+// Exportar a CSV (se neutralizan celdas que empiezan con = + - @ para evitar fórmulas en Excel)
+$("csv").onclick = () => {
+  const celda = (v) => { let t = String(v ?? "").replace(/"/g, '""'); if (/^[=+\-@]/.test(t)) t = "'" + t; return `"${t}"`; };
+  const filas = [["Fecha", "Nombre", "Correo", "Perfil", "Mensaje"], ...registros.map((d) => [fechaTxt(d), d.nombre, d.correo, d.perfil, d.mensaje])];
+  const blob = new Blob(["\ufeff" + filas.map((f) => f.map(celda).join(",")).join("\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "inscripciones-grass-lab-2027.csv"; a.click();
+};
+</script>
+</body>
+</html>
